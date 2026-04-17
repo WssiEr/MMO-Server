@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using ProtoVector3 = Proto.Vector3;
 using Proto;
+using GameServer.NetWork;
 
 namespace GameServer
 {
@@ -45,6 +46,7 @@ namespace GameServer
         {
             ProtoVector3 message = ProtoVector3.Parser.ParseFrom(data);
             Console.WriteLine(message.ToString());
+            MessageRouter.Instance.AddMessage(sender,message);
         }
     }
 }
