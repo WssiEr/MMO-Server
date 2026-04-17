@@ -6,8 +6,15 @@ using Google.Protobuf;
 using ProtoVector3 = Proto.Vector3;
 namespace Client
 {
+    /// <summary>
+    /// 测试客户端入口，用于连接服务器并发送一个最小的 proto 消息。
+    /// </summary>
     internal class Program
     {
+        /// <summary>
+        /// 启动客户端，连接本地服务器并发送一个 <c>Proto.Vector3</c> 测试包。
+        /// </summary>
+        /// <param name="args">命令行参数。</param>
         static async Task Main(string[] args)
         {
             var host = "127.0.0.1";
@@ -31,6 +38,11 @@ namespace Client
 
         }
 
+        /// <summary>
+        /// 按当前约定的协议格式发送消息：先发送 4 字节长度，再发送消息体。
+        /// </summary>
+        /// <param name="socket">目标连接 Socket。</param>
+        /// <param name="bufferbody">已经序列化好的消息体字节数组。</param>
         public static void SendMessage(Socket socket, byte[] bufferbody)
         {
             byte[] lenBytes = BitConverter.GetBytes(bufferbody.Length);

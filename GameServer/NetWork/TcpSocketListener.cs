@@ -18,11 +18,19 @@ namespace GameServer.Network
 
         public event EventHandler<Socket> SocketConnected; //客户端接入事件
 
+        /// <summary>
+        /// 创建一个 TCP 监听器，并指定监听地址与端口。
+        /// </summary>
+        /// <param name="host">监听地址。</param>
+        /// <param name="port">监听端口。</param>
         public TcpSocketListener(string host, int port)
         {
             endPoint = new IPEndPoint(IPAddress.Parse(host), port);
         }
 
+        /// <summary>
+        /// 启动服务端监听，并开始异步接收客户端连接。
+        /// </summary>
         public void Start()
         {
             if (!IsRunning)
@@ -39,6 +47,11 @@ namespace GameServer.Network
             }
         }
 
+        /// <summary>
+        /// 处理客户端接入完成事件，并继续等待下一个客户端连接。
+        /// </summary>
+        /// <param name="sender">事件发送者。</param>
+        /// <param name="e">异步接入参数。</param>
         private void OnAccept(object? sender, SocketAsyncEventArgs e)
         {
             //真的有人连进来
@@ -62,6 +75,9 @@ namespace GameServer.Network
             get { return serverSocket != null; }
         }
 
+        /// <summary>
+        /// 停止监听并关闭服务端 Socket。
+        /// </summary>
         public void Stop()
         {
             if (serverSocket == null)
