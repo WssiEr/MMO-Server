@@ -26,7 +26,7 @@ namespace GameServer
 
             var lfd = new LengthFieldDecoder(socket, 64 * 1024, 0, 4, 0, 4);
             lfd.dataReceivedHandler += OnDataReceived;
-            lfd.disconnectedHandler += ()=> disconnectedCallback(this); //解码器回调转发过来
+            lfd.disconnectedHandler += ()=> disconnectedCallback?.Invoke(this); //解码器回调转发过来
             lfd.Start();
         }
 
