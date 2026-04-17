@@ -16,10 +16,45 @@ Google::Protobuf::DescriptorPool.generated_pool.build do
       optional :position, :message, 3, "proto.Vector3"
       optional :rotation, :message, 4, "proto.Vector3"
     end
+    add_message "proto.Package" do
+      optional :request, :message, 1, "proto.Request"
+      optional :response, :message, 2, "proto.Response"
+    end
+    add_message "proto.Request" do
+      optional :userRegister, :message, 1, "proto.UserRegisterRequest"
+      optional :userLogin, :message, 2, "proto.UserLoginRequest"
+    end
+    add_message "proto.Response" do
+      optional :userRegister, :message, 1, "proto.UserRegisterResponse"
+      optional :userLogin, :message, 2, "proto.UserLoinResponse"
+    end
+    add_message "proto.UserRegisterRequest" do
+      optional :username, :string, 1
+      optional :password, :string, 2
+    end
+    add_message "proto.UserRegisterResponse" do
+      optional :code, :int32, 1
+      optional :message, :string, 2
+    end
+    add_message "proto.UserLoginRequest" do
+      optional :username, :string, 1
+      optional :password, :string, 2
+    end
+    add_message "proto.UserLoinResponse" do
+      optional :code, :int32, 1
+      optional :message, :string, 2
+    end
   end
 end
 
 module Proto
   Vector3 = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("proto.Vector3").msgclass
   Entity = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("proto.Entity").msgclass
+  Package = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("proto.Package").msgclass
+  Request = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("proto.Request").msgclass
+  Response = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("proto.Response").msgclass
+  UserRegisterRequest = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("proto.UserRegisterRequest").msgclass
+  UserRegisterResponse = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("proto.UserRegisterResponse").msgclass
+  UserLoginRequest = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("proto.UserLoginRequest").msgclass
+  UserLoinResponse = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("proto.UserLoinResponse").msgclass
 end

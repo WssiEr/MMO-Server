@@ -34,7 +34,26 @@ namespace Client
 
             ProtoVector3 v = new ProtoVector3() { X = 100, Y = 200, Z = 100 };
             SendMessage(socket, v.ToByteArray());
-            Console.ReadKey();  
+
+            Proto.Vector3 vector = new Proto.Vector3();
+            vector.X = 7;
+            vector.Y = 8;
+            vector.Z = 9;
+
+            //用户登录消息
+            Proto.Package package = new Proto.Package();
+            package.Request = new Proto.Request();
+            package.Request.UserLogin = new Proto.UserLoginRequest();
+            package.Request.UserLogin.Username = "xiazm";
+            package.Request.UserLogin.Password = "123456";
+
+            MemoryStream rawOutput = new MemoryStream();
+            CodedOutputStream output = new CodedOutputStream(rawOutput);
+            package.WriteTo(output);
+            output.Flush();
+            SendMessage(socket, rawOutput.ToArray());
+
+            Console.ReadLine();
 
         }
 

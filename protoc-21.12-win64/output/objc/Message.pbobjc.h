@@ -27,6 +27,12 @@
 
 CF_EXTERN_C_BEGIN
 
+@class Request;
+@class Response;
+@class UserLoginRequest;
+@class UserLoinResponse;
+@class UserRegisterRequest;
+@class UserRegisterResponse;
 @class Vector3;
 
 NS_ASSUME_NONNULL_BEGIN
@@ -86,6 +92,123 @@ GPB_FINAL @interface Entity : GPBMessage
 @property(nonatomic, readwrite, strong, null_resettable) Vector3 *rotation;
 /** Test to see if @c rotation has been set. */
 @property(nonatomic, readwrite) BOOL hasRotation;
+
+@end
+
+#pragma mark - Package
+
+typedef GPB_ENUM(Package_FieldNumber) {
+  Package_FieldNumber_Request = 1,
+  Package_FieldNumber_Response = 2,
+};
+
+GPB_FINAL @interface Package : GPBMessage
+
+@property(nonatomic, readwrite, strong, null_resettable) Request *request;
+/** Test to see if @c request has been set. */
+@property(nonatomic, readwrite) BOOL hasRequest;
+
+@property(nonatomic, readwrite, strong, null_resettable) Response *response;
+/** Test to see if @c response has been set. */
+@property(nonatomic, readwrite) BOOL hasResponse;
+
+@end
+
+#pragma mark - Request
+
+typedef GPB_ENUM(Request_FieldNumber) {
+  Request_FieldNumber_UserRegister = 1,
+  Request_FieldNumber_UserLogin = 2,
+};
+
+GPB_FINAL @interface Request : GPBMessage
+
+@property(nonatomic, readwrite, strong, null_resettable) UserRegisterRequest *userRegister;
+/** Test to see if @c userRegister has been set. */
+@property(nonatomic, readwrite) BOOL hasUserRegister;
+
+@property(nonatomic, readwrite, strong, null_resettable) UserLoginRequest *userLogin;
+/** Test to see if @c userLogin has been set. */
+@property(nonatomic, readwrite) BOOL hasUserLogin;
+
+@end
+
+#pragma mark - Response
+
+typedef GPB_ENUM(Response_FieldNumber) {
+  Response_FieldNumber_UserRegister = 1,
+  Response_FieldNumber_UserLogin = 2,
+};
+
+GPB_FINAL @interface Response : GPBMessage
+
+@property(nonatomic, readwrite, strong, null_resettable) UserRegisterResponse *userRegister;
+/** Test to see if @c userRegister has been set. */
+@property(nonatomic, readwrite) BOOL hasUserRegister;
+
+@property(nonatomic, readwrite, strong, null_resettable) UserLoinResponse *userLogin;
+/** Test to see if @c userLogin has been set. */
+@property(nonatomic, readwrite) BOOL hasUserLogin;
+
+@end
+
+#pragma mark - UserRegisterRequest
+
+typedef GPB_ENUM(UserRegisterRequest_FieldNumber) {
+  UserRegisterRequest_FieldNumber_Username = 1,
+  UserRegisterRequest_FieldNumber_Password = 2,
+};
+
+GPB_FINAL @interface UserRegisterRequest : GPBMessage
+
+@property(nonatomic, readwrite, copy, null_resettable) NSString *username;
+
+@property(nonatomic, readwrite, copy, null_resettable) NSString *password;
+
+@end
+
+#pragma mark - UserRegisterResponse
+
+typedef GPB_ENUM(UserRegisterResponse_FieldNumber) {
+  UserRegisterResponse_FieldNumber_Code = 1,
+  UserRegisterResponse_FieldNumber_Message = 2,
+};
+
+GPB_FINAL @interface UserRegisterResponse : GPBMessage
+
+@property(nonatomic, readwrite) int32_t code;
+
+@property(nonatomic, readwrite, copy, null_resettable) NSString *message;
+
+@end
+
+#pragma mark - UserLoginRequest
+
+typedef GPB_ENUM(UserLoginRequest_FieldNumber) {
+  UserLoginRequest_FieldNumber_Username = 1,
+  UserLoginRequest_FieldNumber_Password = 2,
+};
+
+GPB_FINAL @interface UserLoginRequest : GPBMessage
+
+@property(nonatomic, readwrite, copy, null_resettable) NSString *username;
+
+@property(nonatomic, readwrite, copy, null_resettable) NSString *password;
+
+@end
+
+#pragma mark - UserLoinResponse
+
+typedef GPB_ENUM(UserLoinResponse_FieldNumber) {
+  UserLoinResponse_FieldNumber_Code = 1,
+  UserLoinResponse_FieldNumber_Message = 2,
+};
+
+GPB_FINAL @interface UserLoinResponse : GPBMessage
+
+@property(nonatomic, readwrite) int32_t code;
+
+@property(nonatomic, readwrite, copy, null_resettable) NSString *message;
 
 @end
 

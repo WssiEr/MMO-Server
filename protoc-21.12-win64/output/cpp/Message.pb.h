@@ -48,12 +48,40 @@ namespace proto {
 class Entity;
 struct EntityDefaultTypeInternal;
 extern EntityDefaultTypeInternal _Entity_default_instance_;
+class Package;
+struct PackageDefaultTypeInternal;
+extern PackageDefaultTypeInternal _Package_default_instance_;
+class Request;
+struct RequestDefaultTypeInternal;
+extern RequestDefaultTypeInternal _Request_default_instance_;
+class Response;
+struct ResponseDefaultTypeInternal;
+extern ResponseDefaultTypeInternal _Response_default_instance_;
+class UserLoginRequest;
+struct UserLoginRequestDefaultTypeInternal;
+extern UserLoginRequestDefaultTypeInternal _UserLoginRequest_default_instance_;
+class UserLoinResponse;
+struct UserLoinResponseDefaultTypeInternal;
+extern UserLoinResponseDefaultTypeInternal _UserLoinResponse_default_instance_;
+class UserRegisterRequest;
+struct UserRegisterRequestDefaultTypeInternal;
+extern UserRegisterRequestDefaultTypeInternal _UserRegisterRequest_default_instance_;
+class UserRegisterResponse;
+struct UserRegisterResponseDefaultTypeInternal;
+extern UserRegisterResponseDefaultTypeInternal _UserRegisterResponse_default_instance_;
 class Vector3;
 struct Vector3DefaultTypeInternal;
 extern Vector3DefaultTypeInternal _Vector3_default_instance_;
 }  // namespace proto
 PROTOBUF_NAMESPACE_OPEN
 template<> ::proto::Entity* Arena::CreateMaybeMessage<::proto::Entity>(Arena*);
+template<> ::proto::Package* Arena::CreateMaybeMessage<::proto::Package>(Arena*);
+template<> ::proto::Request* Arena::CreateMaybeMessage<::proto::Request>(Arena*);
+template<> ::proto::Response* Arena::CreateMaybeMessage<::proto::Response>(Arena*);
+template<> ::proto::UserLoginRequest* Arena::CreateMaybeMessage<::proto::UserLoginRequest>(Arena*);
+template<> ::proto::UserLoinResponse* Arena::CreateMaybeMessage<::proto::UserLoinResponse>(Arena*);
+template<> ::proto::UserRegisterRequest* Arena::CreateMaybeMessage<::proto::UserRegisterRequest>(Arena*);
+template<> ::proto::UserRegisterResponse* Arena::CreateMaybeMessage<::proto::UserRegisterResponse>(Arena*);
 template<> ::proto::Vector3* Arena::CreateMaybeMessage<::proto::Vector3>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 namespace proto {
@@ -427,6 +455,1203 @@ class Entity final :
   union { Impl_ _impl_; };
   friend struct ::TableStruct_Message_2eproto;
 };
+// -------------------------------------------------------------------
+
+class Package final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:proto.Package) */ {
+ public:
+  inline Package() : Package(nullptr) {}
+  ~Package() override;
+  explicit PROTOBUF_CONSTEXPR Package(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  Package(const Package& from);
+  Package(Package&& from) noexcept
+    : Package() {
+    *this = ::std::move(from);
+  }
+
+  inline Package& operator=(const Package& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline Package& operator=(Package&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const Package& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const Package* internal_default_instance() {
+    return reinterpret_cast<const Package*>(
+               &_Package_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    2;
+
+  friend void swap(Package& a, Package& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(Package* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(Package* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  Package* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<Package>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const Package& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const Package& from) {
+    Package::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(Package* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "proto.Package";
+  }
+  protected:
+  explicit Package(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kRequestFieldNumber = 1,
+    kResponseFieldNumber = 2,
+  };
+  // .proto.Request request = 1;
+  bool has_request() const;
+  private:
+  bool _internal_has_request() const;
+  public:
+  void clear_request();
+  const ::proto::Request& request() const;
+  PROTOBUF_NODISCARD ::proto::Request* release_request();
+  ::proto::Request* mutable_request();
+  void set_allocated_request(::proto::Request* request);
+  private:
+  const ::proto::Request& _internal_request() const;
+  ::proto::Request* _internal_mutable_request();
+  public:
+  void unsafe_arena_set_allocated_request(
+      ::proto::Request* request);
+  ::proto::Request* unsafe_arena_release_request();
+
+  // .proto.Response response = 2;
+  bool has_response() const;
+  private:
+  bool _internal_has_response() const;
+  public:
+  void clear_response();
+  const ::proto::Response& response() const;
+  PROTOBUF_NODISCARD ::proto::Response* release_response();
+  ::proto::Response* mutable_response();
+  void set_allocated_response(::proto::Response* response);
+  private:
+  const ::proto::Response& _internal_response() const;
+  ::proto::Response* _internal_mutable_response();
+  public:
+  void unsafe_arena_set_allocated_response(
+      ::proto::Response* response);
+  ::proto::Response* unsafe_arena_release_response();
+
+  // @@protoc_insertion_point(class_scope:proto.Package)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::proto::Request* request_;
+    ::proto::Response* response_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Message_2eproto;
+};
+// -------------------------------------------------------------------
+
+class Request final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:proto.Request) */ {
+ public:
+  inline Request() : Request(nullptr) {}
+  ~Request() override;
+  explicit PROTOBUF_CONSTEXPR Request(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  Request(const Request& from);
+  Request(Request&& from) noexcept
+    : Request() {
+    *this = ::std::move(from);
+  }
+
+  inline Request& operator=(const Request& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline Request& operator=(Request&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const Request& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const Request* internal_default_instance() {
+    return reinterpret_cast<const Request*>(
+               &_Request_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    3;
+
+  friend void swap(Request& a, Request& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(Request* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(Request* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  Request* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<Request>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const Request& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const Request& from) {
+    Request::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(Request* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "proto.Request";
+  }
+  protected:
+  explicit Request(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kUserRegisterFieldNumber = 1,
+    kUserLoginFieldNumber = 2,
+  };
+  // .proto.UserRegisterRequest userRegister = 1;
+  bool has_userregister() const;
+  private:
+  bool _internal_has_userregister() const;
+  public:
+  void clear_userregister();
+  const ::proto::UserRegisterRequest& userregister() const;
+  PROTOBUF_NODISCARD ::proto::UserRegisterRequest* release_userregister();
+  ::proto::UserRegisterRequest* mutable_userregister();
+  void set_allocated_userregister(::proto::UserRegisterRequest* userregister);
+  private:
+  const ::proto::UserRegisterRequest& _internal_userregister() const;
+  ::proto::UserRegisterRequest* _internal_mutable_userregister();
+  public:
+  void unsafe_arena_set_allocated_userregister(
+      ::proto::UserRegisterRequest* userregister);
+  ::proto::UserRegisterRequest* unsafe_arena_release_userregister();
+
+  // .proto.UserLoginRequest userLogin = 2;
+  bool has_userlogin() const;
+  private:
+  bool _internal_has_userlogin() const;
+  public:
+  void clear_userlogin();
+  const ::proto::UserLoginRequest& userlogin() const;
+  PROTOBUF_NODISCARD ::proto::UserLoginRequest* release_userlogin();
+  ::proto::UserLoginRequest* mutable_userlogin();
+  void set_allocated_userlogin(::proto::UserLoginRequest* userlogin);
+  private:
+  const ::proto::UserLoginRequest& _internal_userlogin() const;
+  ::proto::UserLoginRequest* _internal_mutable_userlogin();
+  public:
+  void unsafe_arena_set_allocated_userlogin(
+      ::proto::UserLoginRequest* userlogin);
+  ::proto::UserLoginRequest* unsafe_arena_release_userlogin();
+
+  // @@protoc_insertion_point(class_scope:proto.Request)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::proto::UserRegisterRequest* userregister_;
+    ::proto::UserLoginRequest* userlogin_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Message_2eproto;
+};
+// -------------------------------------------------------------------
+
+class Response final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:proto.Response) */ {
+ public:
+  inline Response() : Response(nullptr) {}
+  ~Response() override;
+  explicit PROTOBUF_CONSTEXPR Response(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  Response(const Response& from);
+  Response(Response&& from) noexcept
+    : Response() {
+    *this = ::std::move(from);
+  }
+
+  inline Response& operator=(const Response& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline Response& operator=(Response&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const Response& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const Response* internal_default_instance() {
+    return reinterpret_cast<const Response*>(
+               &_Response_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    4;
+
+  friend void swap(Response& a, Response& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(Response* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(Response* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  Response* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<Response>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const Response& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const Response& from) {
+    Response::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(Response* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "proto.Response";
+  }
+  protected:
+  explicit Response(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kUserRegisterFieldNumber = 1,
+    kUserLoginFieldNumber = 2,
+  };
+  // .proto.UserRegisterResponse userRegister = 1;
+  bool has_userregister() const;
+  private:
+  bool _internal_has_userregister() const;
+  public:
+  void clear_userregister();
+  const ::proto::UserRegisterResponse& userregister() const;
+  PROTOBUF_NODISCARD ::proto::UserRegisterResponse* release_userregister();
+  ::proto::UserRegisterResponse* mutable_userregister();
+  void set_allocated_userregister(::proto::UserRegisterResponse* userregister);
+  private:
+  const ::proto::UserRegisterResponse& _internal_userregister() const;
+  ::proto::UserRegisterResponse* _internal_mutable_userregister();
+  public:
+  void unsafe_arena_set_allocated_userregister(
+      ::proto::UserRegisterResponse* userregister);
+  ::proto::UserRegisterResponse* unsafe_arena_release_userregister();
+
+  // .proto.UserLoinResponse userLogin = 2;
+  bool has_userlogin() const;
+  private:
+  bool _internal_has_userlogin() const;
+  public:
+  void clear_userlogin();
+  const ::proto::UserLoinResponse& userlogin() const;
+  PROTOBUF_NODISCARD ::proto::UserLoinResponse* release_userlogin();
+  ::proto::UserLoinResponse* mutable_userlogin();
+  void set_allocated_userlogin(::proto::UserLoinResponse* userlogin);
+  private:
+  const ::proto::UserLoinResponse& _internal_userlogin() const;
+  ::proto::UserLoinResponse* _internal_mutable_userlogin();
+  public:
+  void unsafe_arena_set_allocated_userlogin(
+      ::proto::UserLoinResponse* userlogin);
+  ::proto::UserLoinResponse* unsafe_arena_release_userlogin();
+
+  // @@protoc_insertion_point(class_scope:proto.Response)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::proto::UserRegisterResponse* userregister_;
+    ::proto::UserLoinResponse* userlogin_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Message_2eproto;
+};
+// -------------------------------------------------------------------
+
+class UserRegisterRequest final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:proto.UserRegisterRequest) */ {
+ public:
+  inline UserRegisterRequest() : UserRegisterRequest(nullptr) {}
+  ~UserRegisterRequest() override;
+  explicit PROTOBUF_CONSTEXPR UserRegisterRequest(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  UserRegisterRequest(const UserRegisterRequest& from);
+  UserRegisterRequest(UserRegisterRequest&& from) noexcept
+    : UserRegisterRequest() {
+    *this = ::std::move(from);
+  }
+
+  inline UserRegisterRequest& operator=(const UserRegisterRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline UserRegisterRequest& operator=(UserRegisterRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const UserRegisterRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const UserRegisterRequest* internal_default_instance() {
+    return reinterpret_cast<const UserRegisterRequest*>(
+               &_UserRegisterRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    5;
+
+  friend void swap(UserRegisterRequest& a, UserRegisterRequest& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(UserRegisterRequest* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(UserRegisterRequest* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  UserRegisterRequest* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<UserRegisterRequest>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const UserRegisterRequest& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const UserRegisterRequest& from) {
+    UserRegisterRequest::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(UserRegisterRequest* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "proto.UserRegisterRequest";
+  }
+  protected:
+  explicit UserRegisterRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kUsernameFieldNumber = 1,
+    kPasswordFieldNumber = 2,
+  };
+  // string username = 1;
+  void clear_username();
+  const std::string& username() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_username(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_username();
+  PROTOBUF_NODISCARD std::string* release_username();
+  void set_allocated_username(std::string* username);
+  private:
+  const std::string& _internal_username() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_username(const std::string& value);
+  std::string* _internal_mutable_username();
+  public:
+
+  // string password = 2;
+  void clear_password();
+  const std::string& password() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_password(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_password();
+  PROTOBUF_NODISCARD std::string* release_password();
+  void set_allocated_password(std::string* password);
+  private:
+  const std::string& _internal_password() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_password(const std::string& value);
+  std::string* _internal_mutable_password();
+  public:
+
+  // @@protoc_insertion_point(class_scope:proto.UserRegisterRequest)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr username_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr password_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Message_2eproto;
+};
+// -------------------------------------------------------------------
+
+class UserRegisterResponse final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:proto.UserRegisterResponse) */ {
+ public:
+  inline UserRegisterResponse() : UserRegisterResponse(nullptr) {}
+  ~UserRegisterResponse() override;
+  explicit PROTOBUF_CONSTEXPR UserRegisterResponse(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  UserRegisterResponse(const UserRegisterResponse& from);
+  UserRegisterResponse(UserRegisterResponse&& from) noexcept
+    : UserRegisterResponse() {
+    *this = ::std::move(from);
+  }
+
+  inline UserRegisterResponse& operator=(const UserRegisterResponse& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline UserRegisterResponse& operator=(UserRegisterResponse&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const UserRegisterResponse& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const UserRegisterResponse* internal_default_instance() {
+    return reinterpret_cast<const UserRegisterResponse*>(
+               &_UserRegisterResponse_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    6;
+
+  friend void swap(UserRegisterResponse& a, UserRegisterResponse& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(UserRegisterResponse* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(UserRegisterResponse* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  UserRegisterResponse* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<UserRegisterResponse>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const UserRegisterResponse& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const UserRegisterResponse& from) {
+    UserRegisterResponse::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(UserRegisterResponse* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "proto.UserRegisterResponse";
+  }
+  protected:
+  explicit UserRegisterResponse(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kMessageFieldNumber = 2,
+    kCodeFieldNumber = 1,
+  };
+  // string message = 2;
+  void clear_message();
+  const std::string& message() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_message(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_message();
+  PROTOBUF_NODISCARD std::string* release_message();
+  void set_allocated_message(std::string* message);
+  private:
+  const std::string& _internal_message() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_message(const std::string& value);
+  std::string* _internal_mutable_message();
+  public:
+
+  // int32 code = 1;
+  void clear_code();
+  int32_t code() const;
+  void set_code(int32_t value);
+  private:
+  int32_t _internal_code() const;
+  void _internal_set_code(int32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:proto.UserRegisterResponse)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
+    int32_t code_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Message_2eproto;
+};
+// -------------------------------------------------------------------
+
+class UserLoginRequest final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:proto.UserLoginRequest) */ {
+ public:
+  inline UserLoginRequest() : UserLoginRequest(nullptr) {}
+  ~UserLoginRequest() override;
+  explicit PROTOBUF_CONSTEXPR UserLoginRequest(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  UserLoginRequest(const UserLoginRequest& from);
+  UserLoginRequest(UserLoginRequest&& from) noexcept
+    : UserLoginRequest() {
+    *this = ::std::move(from);
+  }
+
+  inline UserLoginRequest& operator=(const UserLoginRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline UserLoginRequest& operator=(UserLoginRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const UserLoginRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const UserLoginRequest* internal_default_instance() {
+    return reinterpret_cast<const UserLoginRequest*>(
+               &_UserLoginRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    7;
+
+  friend void swap(UserLoginRequest& a, UserLoginRequest& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(UserLoginRequest* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(UserLoginRequest* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  UserLoginRequest* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<UserLoginRequest>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const UserLoginRequest& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const UserLoginRequest& from) {
+    UserLoginRequest::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(UserLoginRequest* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "proto.UserLoginRequest";
+  }
+  protected:
+  explicit UserLoginRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kUsernameFieldNumber = 1,
+    kPasswordFieldNumber = 2,
+  };
+  // string username = 1;
+  void clear_username();
+  const std::string& username() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_username(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_username();
+  PROTOBUF_NODISCARD std::string* release_username();
+  void set_allocated_username(std::string* username);
+  private:
+  const std::string& _internal_username() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_username(const std::string& value);
+  std::string* _internal_mutable_username();
+  public:
+
+  // string password = 2;
+  void clear_password();
+  const std::string& password() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_password(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_password();
+  PROTOBUF_NODISCARD std::string* release_password();
+  void set_allocated_password(std::string* password);
+  private:
+  const std::string& _internal_password() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_password(const std::string& value);
+  std::string* _internal_mutable_password();
+  public:
+
+  // @@protoc_insertion_point(class_scope:proto.UserLoginRequest)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr username_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr password_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Message_2eproto;
+};
+// -------------------------------------------------------------------
+
+class UserLoinResponse final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:proto.UserLoinResponse) */ {
+ public:
+  inline UserLoinResponse() : UserLoinResponse(nullptr) {}
+  ~UserLoinResponse() override;
+  explicit PROTOBUF_CONSTEXPR UserLoinResponse(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  UserLoinResponse(const UserLoinResponse& from);
+  UserLoinResponse(UserLoinResponse&& from) noexcept
+    : UserLoinResponse() {
+    *this = ::std::move(from);
+  }
+
+  inline UserLoinResponse& operator=(const UserLoinResponse& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline UserLoinResponse& operator=(UserLoinResponse&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const UserLoinResponse& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const UserLoinResponse* internal_default_instance() {
+    return reinterpret_cast<const UserLoinResponse*>(
+               &_UserLoinResponse_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    8;
+
+  friend void swap(UserLoinResponse& a, UserLoinResponse& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(UserLoinResponse* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(UserLoinResponse* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  UserLoinResponse* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<UserLoinResponse>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const UserLoinResponse& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const UserLoinResponse& from) {
+    UserLoinResponse::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(UserLoinResponse* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "proto.UserLoinResponse";
+  }
+  protected:
+  explicit UserLoinResponse(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kMessageFieldNumber = 2,
+    kCodeFieldNumber = 1,
+  };
+  // string message = 2;
+  void clear_message();
+  const std::string& message() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_message(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_message();
+  PROTOBUF_NODISCARD std::string* release_message();
+  void set_allocated_message(std::string* message);
+  private:
+  const std::string& _internal_message() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_message(const std::string& value);
+  std::string* _internal_mutable_message();
+  public:
+
+  // int32 code = 1;
+  void clear_code();
+  int32_t code() const;
+  void set_code(int32_t value);
+  private:
+  int32_t _internal_code() const;
+  void _internal_set_code(int32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:proto.UserLoinResponse)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
+    int32_t code_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Message_2eproto;
+};
 // ===================================================================
 
 
@@ -722,9 +1947,931 @@ inline void Entity::set_allocated_rotation(::proto::Vector3* rotation) {
   // @@protoc_insertion_point(field_set_allocated:proto.Entity.rotation)
 }
 
+// -------------------------------------------------------------------
+
+// Package
+
+// .proto.Request request = 1;
+inline bool Package::_internal_has_request() const {
+  return this != internal_default_instance() && _impl_.request_ != nullptr;
+}
+inline bool Package::has_request() const {
+  return _internal_has_request();
+}
+inline void Package::clear_request() {
+  if (GetArenaForAllocation() == nullptr && _impl_.request_ != nullptr) {
+    delete _impl_.request_;
+  }
+  _impl_.request_ = nullptr;
+}
+inline const ::proto::Request& Package::_internal_request() const {
+  const ::proto::Request* p = _impl_.request_;
+  return p != nullptr ? *p : reinterpret_cast<const ::proto::Request&>(
+      ::proto::_Request_default_instance_);
+}
+inline const ::proto::Request& Package::request() const {
+  // @@protoc_insertion_point(field_get:proto.Package.request)
+  return _internal_request();
+}
+inline void Package::unsafe_arena_set_allocated_request(
+    ::proto::Request* request) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.request_);
+  }
+  _impl_.request_ = request;
+  if (request) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:proto.Package.request)
+}
+inline ::proto::Request* Package::release_request() {
+  
+  ::proto::Request* temp = _impl_.request_;
+  _impl_.request_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::proto::Request* Package::unsafe_arena_release_request() {
+  // @@protoc_insertion_point(field_release:proto.Package.request)
+  
+  ::proto::Request* temp = _impl_.request_;
+  _impl_.request_ = nullptr;
+  return temp;
+}
+inline ::proto::Request* Package::_internal_mutable_request() {
+  
+  if (_impl_.request_ == nullptr) {
+    auto* p = CreateMaybeMessage<::proto::Request>(GetArenaForAllocation());
+    _impl_.request_ = p;
+  }
+  return _impl_.request_;
+}
+inline ::proto::Request* Package::mutable_request() {
+  ::proto::Request* _msg = _internal_mutable_request();
+  // @@protoc_insertion_point(field_mutable:proto.Package.request)
+  return _msg;
+}
+inline void Package::set_allocated_request(::proto::Request* request) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.request_;
+  }
+  if (request) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(request);
+    if (message_arena != submessage_arena) {
+      request = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, request, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.request_ = request;
+  // @@protoc_insertion_point(field_set_allocated:proto.Package.request)
+}
+
+// .proto.Response response = 2;
+inline bool Package::_internal_has_response() const {
+  return this != internal_default_instance() && _impl_.response_ != nullptr;
+}
+inline bool Package::has_response() const {
+  return _internal_has_response();
+}
+inline void Package::clear_response() {
+  if (GetArenaForAllocation() == nullptr && _impl_.response_ != nullptr) {
+    delete _impl_.response_;
+  }
+  _impl_.response_ = nullptr;
+}
+inline const ::proto::Response& Package::_internal_response() const {
+  const ::proto::Response* p = _impl_.response_;
+  return p != nullptr ? *p : reinterpret_cast<const ::proto::Response&>(
+      ::proto::_Response_default_instance_);
+}
+inline const ::proto::Response& Package::response() const {
+  // @@protoc_insertion_point(field_get:proto.Package.response)
+  return _internal_response();
+}
+inline void Package::unsafe_arena_set_allocated_response(
+    ::proto::Response* response) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.response_);
+  }
+  _impl_.response_ = response;
+  if (response) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:proto.Package.response)
+}
+inline ::proto::Response* Package::release_response() {
+  
+  ::proto::Response* temp = _impl_.response_;
+  _impl_.response_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::proto::Response* Package::unsafe_arena_release_response() {
+  // @@protoc_insertion_point(field_release:proto.Package.response)
+  
+  ::proto::Response* temp = _impl_.response_;
+  _impl_.response_ = nullptr;
+  return temp;
+}
+inline ::proto::Response* Package::_internal_mutable_response() {
+  
+  if (_impl_.response_ == nullptr) {
+    auto* p = CreateMaybeMessage<::proto::Response>(GetArenaForAllocation());
+    _impl_.response_ = p;
+  }
+  return _impl_.response_;
+}
+inline ::proto::Response* Package::mutable_response() {
+  ::proto::Response* _msg = _internal_mutable_response();
+  // @@protoc_insertion_point(field_mutable:proto.Package.response)
+  return _msg;
+}
+inline void Package::set_allocated_response(::proto::Response* response) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.response_;
+  }
+  if (response) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(response);
+    if (message_arena != submessage_arena) {
+      response = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, response, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.response_ = response;
+  // @@protoc_insertion_point(field_set_allocated:proto.Package.response)
+}
+
+// -------------------------------------------------------------------
+
+// Request
+
+// .proto.UserRegisterRequest userRegister = 1;
+inline bool Request::_internal_has_userregister() const {
+  return this != internal_default_instance() && _impl_.userregister_ != nullptr;
+}
+inline bool Request::has_userregister() const {
+  return _internal_has_userregister();
+}
+inline void Request::clear_userregister() {
+  if (GetArenaForAllocation() == nullptr && _impl_.userregister_ != nullptr) {
+    delete _impl_.userregister_;
+  }
+  _impl_.userregister_ = nullptr;
+}
+inline const ::proto::UserRegisterRequest& Request::_internal_userregister() const {
+  const ::proto::UserRegisterRequest* p = _impl_.userregister_;
+  return p != nullptr ? *p : reinterpret_cast<const ::proto::UserRegisterRequest&>(
+      ::proto::_UserRegisterRequest_default_instance_);
+}
+inline const ::proto::UserRegisterRequest& Request::userregister() const {
+  // @@protoc_insertion_point(field_get:proto.Request.userRegister)
+  return _internal_userregister();
+}
+inline void Request::unsafe_arena_set_allocated_userregister(
+    ::proto::UserRegisterRequest* userregister) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.userregister_);
+  }
+  _impl_.userregister_ = userregister;
+  if (userregister) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:proto.Request.userRegister)
+}
+inline ::proto::UserRegisterRequest* Request::release_userregister() {
+  
+  ::proto::UserRegisterRequest* temp = _impl_.userregister_;
+  _impl_.userregister_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::proto::UserRegisterRequest* Request::unsafe_arena_release_userregister() {
+  // @@protoc_insertion_point(field_release:proto.Request.userRegister)
+  
+  ::proto::UserRegisterRequest* temp = _impl_.userregister_;
+  _impl_.userregister_ = nullptr;
+  return temp;
+}
+inline ::proto::UserRegisterRequest* Request::_internal_mutable_userregister() {
+  
+  if (_impl_.userregister_ == nullptr) {
+    auto* p = CreateMaybeMessage<::proto::UserRegisterRequest>(GetArenaForAllocation());
+    _impl_.userregister_ = p;
+  }
+  return _impl_.userregister_;
+}
+inline ::proto::UserRegisterRequest* Request::mutable_userregister() {
+  ::proto::UserRegisterRequest* _msg = _internal_mutable_userregister();
+  // @@protoc_insertion_point(field_mutable:proto.Request.userRegister)
+  return _msg;
+}
+inline void Request::set_allocated_userregister(::proto::UserRegisterRequest* userregister) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.userregister_;
+  }
+  if (userregister) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(userregister);
+    if (message_arena != submessage_arena) {
+      userregister = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, userregister, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.userregister_ = userregister;
+  // @@protoc_insertion_point(field_set_allocated:proto.Request.userRegister)
+}
+
+// .proto.UserLoginRequest userLogin = 2;
+inline bool Request::_internal_has_userlogin() const {
+  return this != internal_default_instance() && _impl_.userlogin_ != nullptr;
+}
+inline bool Request::has_userlogin() const {
+  return _internal_has_userlogin();
+}
+inline void Request::clear_userlogin() {
+  if (GetArenaForAllocation() == nullptr && _impl_.userlogin_ != nullptr) {
+    delete _impl_.userlogin_;
+  }
+  _impl_.userlogin_ = nullptr;
+}
+inline const ::proto::UserLoginRequest& Request::_internal_userlogin() const {
+  const ::proto::UserLoginRequest* p = _impl_.userlogin_;
+  return p != nullptr ? *p : reinterpret_cast<const ::proto::UserLoginRequest&>(
+      ::proto::_UserLoginRequest_default_instance_);
+}
+inline const ::proto::UserLoginRequest& Request::userlogin() const {
+  // @@protoc_insertion_point(field_get:proto.Request.userLogin)
+  return _internal_userlogin();
+}
+inline void Request::unsafe_arena_set_allocated_userlogin(
+    ::proto::UserLoginRequest* userlogin) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.userlogin_);
+  }
+  _impl_.userlogin_ = userlogin;
+  if (userlogin) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:proto.Request.userLogin)
+}
+inline ::proto::UserLoginRequest* Request::release_userlogin() {
+  
+  ::proto::UserLoginRequest* temp = _impl_.userlogin_;
+  _impl_.userlogin_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::proto::UserLoginRequest* Request::unsafe_arena_release_userlogin() {
+  // @@protoc_insertion_point(field_release:proto.Request.userLogin)
+  
+  ::proto::UserLoginRequest* temp = _impl_.userlogin_;
+  _impl_.userlogin_ = nullptr;
+  return temp;
+}
+inline ::proto::UserLoginRequest* Request::_internal_mutable_userlogin() {
+  
+  if (_impl_.userlogin_ == nullptr) {
+    auto* p = CreateMaybeMessage<::proto::UserLoginRequest>(GetArenaForAllocation());
+    _impl_.userlogin_ = p;
+  }
+  return _impl_.userlogin_;
+}
+inline ::proto::UserLoginRequest* Request::mutable_userlogin() {
+  ::proto::UserLoginRequest* _msg = _internal_mutable_userlogin();
+  // @@protoc_insertion_point(field_mutable:proto.Request.userLogin)
+  return _msg;
+}
+inline void Request::set_allocated_userlogin(::proto::UserLoginRequest* userlogin) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.userlogin_;
+  }
+  if (userlogin) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(userlogin);
+    if (message_arena != submessage_arena) {
+      userlogin = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, userlogin, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.userlogin_ = userlogin;
+  // @@protoc_insertion_point(field_set_allocated:proto.Request.userLogin)
+}
+
+// -------------------------------------------------------------------
+
+// Response
+
+// .proto.UserRegisterResponse userRegister = 1;
+inline bool Response::_internal_has_userregister() const {
+  return this != internal_default_instance() && _impl_.userregister_ != nullptr;
+}
+inline bool Response::has_userregister() const {
+  return _internal_has_userregister();
+}
+inline void Response::clear_userregister() {
+  if (GetArenaForAllocation() == nullptr && _impl_.userregister_ != nullptr) {
+    delete _impl_.userregister_;
+  }
+  _impl_.userregister_ = nullptr;
+}
+inline const ::proto::UserRegisterResponse& Response::_internal_userregister() const {
+  const ::proto::UserRegisterResponse* p = _impl_.userregister_;
+  return p != nullptr ? *p : reinterpret_cast<const ::proto::UserRegisterResponse&>(
+      ::proto::_UserRegisterResponse_default_instance_);
+}
+inline const ::proto::UserRegisterResponse& Response::userregister() const {
+  // @@protoc_insertion_point(field_get:proto.Response.userRegister)
+  return _internal_userregister();
+}
+inline void Response::unsafe_arena_set_allocated_userregister(
+    ::proto::UserRegisterResponse* userregister) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.userregister_);
+  }
+  _impl_.userregister_ = userregister;
+  if (userregister) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:proto.Response.userRegister)
+}
+inline ::proto::UserRegisterResponse* Response::release_userregister() {
+  
+  ::proto::UserRegisterResponse* temp = _impl_.userregister_;
+  _impl_.userregister_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::proto::UserRegisterResponse* Response::unsafe_arena_release_userregister() {
+  // @@protoc_insertion_point(field_release:proto.Response.userRegister)
+  
+  ::proto::UserRegisterResponse* temp = _impl_.userregister_;
+  _impl_.userregister_ = nullptr;
+  return temp;
+}
+inline ::proto::UserRegisterResponse* Response::_internal_mutable_userregister() {
+  
+  if (_impl_.userregister_ == nullptr) {
+    auto* p = CreateMaybeMessage<::proto::UserRegisterResponse>(GetArenaForAllocation());
+    _impl_.userregister_ = p;
+  }
+  return _impl_.userregister_;
+}
+inline ::proto::UserRegisterResponse* Response::mutable_userregister() {
+  ::proto::UserRegisterResponse* _msg = _internal_mutable_userregister();
+  // @@protoc_insertion_point(field_mutable:proto.Response.userRegister)
+  return _msg;
+}
+inline void Response::set_allocated_userregister(::proto::UserRegisterResponse* userregister) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.userregister_;
+  }
+  if (userregister) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(userregister);
+    if (message_arena != submessage_arena) {
+      userregister = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, userregister, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.userregister_ = userregister;
+  // @@protoc_insertion_point(field_set_allocated:proto.Response.userRegister)
+}
+
+// .proto.UserLoinResponse userLogin = 2;
+inline bool Response::_internal_has_userlogin() const {
+  return this != internal_default_instance() && _impl_.userlogin_ != nullptr;
+}
+inline bool Response::has_userlogin() const {
+  return _internal_has_userlogin();
+}
+inline void Response::clear_userlogin() {
+  if (GetArenaForAllocation() == nullptr && _impl_.userlogin_ != nullptr) {
+    delete _impl_.userlogin_;
+  }
+  _impl_.userlogin_ = nullptr;
+}
+inline const ::proto::UserLoinResponse& Response::_internal_userlogin() const {
+  const ::proto::UserLoinResponse* p = _impl_.userlogin_;
+  return p != nullptr ? *p : reinterpret_cast<const ::proto::UserLoinResponse&>(
+      ::proto::_UserLoinResponse_default_instance_);
+}
+inline const ::proto::UserLoinResponse& Response::userlogin() const {
+  // @@protoc_insertion_point(field_get:proto.Response.userLogin)
+  return _internal_userlogin();
+}
+inline void Response::unsafe_arena_set_allocated_userlogin(
+    ::proto::UserLoinResponse* userlogin) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.userlogin_);
+  }
+  _impl_.userlogin_ = userlogin;
+  if (userlogin) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:proto.Response.userLogin)
+}
+inline ::proto::UserLoinResponse* Response::release_userlogin() {
+  
+  ::proto::UserLoinResponse* temp = _impl_.userlogin_;
+  _impl_.userlogin_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::proto::UserLoinResponse* Response::unsafe_arena_release_userlogin() {
+  // @@protoc_insertion_point(field_release:proto.Response.userLogin)
+  
+  ::proto::UserLoinResponse* temp = _impl_.userlogin_;
+  _impl_.userlogin_ = nullptr;
+  return temp;
+}
+inline ::proto::UserLoinResponse* Response::_internal_mutable_userlogin() {
+  
+  if (_impl_.userlogin_ == nullptr) {
+    auto* p = CreateMaybeMessage<::proto::UserLoinResponse>(GetArenaForAllocation());
+    _impl_.userlogin_ = p;
+  }
+  return _impl_.userlogin_;
+}
+inline ::proto::UserLoinResponse* Response::mutable_userlogin() {
+  ::proto::UserLoinResponse* _msg = _internal_mutable_userlogin();
+  // @@protoc_insertion_point(field_mutable:proto.Response.userLogin)
+  return _msg;
+}
+inline void Response::set_allocated_userlogin(::proto::UserLoinResponse* userlogin) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.userlogin_;
+  }
+  if (userlogin) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(userlogin);
+    if (message_arena != submessage_arena) {
+      userlogin = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, userlogin, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.userlogin_ = userlogin;
+  // @@protoc_insertion_point(field_set_allocated:proto.Response.userLogin)
+}
+
+// -------------------------------------------------------------------
+
+// UserRegisterRequest
+
+// string username = 1;
+inline void UserRegisterRequest::clear_username() {
+  _impl_.username_.ClearToEmpty();
+}
+inline const std::string& UserRegisterRequest::username() const {
+  // @@protoc_insertion_point(field_get:proto.UserRegisterRequest.username)
+  return _internal_username();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void UserRegisterRequest::set_username(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.username_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:proto.UserRegisterRequest.username)
+}
+inline std::string* UserRegisterRequest::mutable_username() {
+  std::string* _s = _internal_mutable_username();
+  // @@protoc_insertion_point(field_mutable:proto.UserRegisterRequest.username)
+  return _s;
+}
+inline const std::string& UserRegisterRequest::_internal_username() const {
+  return _impl_.username_.Get();
+}
+inline void UserRegisterRequest::_internal_set_username(const std::string& value) {
+  
+  _impl_.username_.Set(value, GetArenaForAllocation());
+}
+inline std::string* UserRegisterRequest::_internal_mutable_username() {
+  
+  return _impl_.username_.Mutable(GetArenaForAllocation());
+}
+inline std::string* UserRegisterRequest::release_username() {
+  // @@protoc_insertion_point(field_release:proto.UserRegisterRequest.username)
+  return _impl_.username_.Release();
+}
+inline void UserRegisterRequest::set_allocated_username(std::string* username) {
+  if (username != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.username_.SetAllocated(username, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.username_.IsDefault()) {
+    _impl_.username_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:proto.UserRegisterRequest.username)
+}
+
+// string password = 2;
+inline void UserRegisterRequest::clear_password() {
+  _impl_.password_.ClearToEmpty();
+}
+inline const std::string& UserRegisterRequest::password() const {
+  // @@protoc_insertion_point(field_get:proto.UserRegisterRequest.password)
+  return _internal_password();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void UserRegisterRequest::set_password(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.password_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:proto.UserRegisterRequest.password)
+}
+inline std::string* UserRegisterRequest::mutable_password() {
+  std::string* _s = _internal_mutable_password();
+  // @@protoc_insertion_point(field_mutable:proto.UserRegisterRequest.password)
+  return _s;
+}
+inline const std::string& UserRegisterRequest::_internal_password() const {
+  return _impl_.password_.Get();
+}
+inline void UserRegisterRequest::_internal_set_password(const std::string& value) {
+  
+  _impl_.password_.Set(value, GetArenaForAllocation());
+}
+inline std::string* UserRegisterRequest::_internal_mutable_password() {
+  
+  return _impl_.password_.Mutable(GetArenaForAllocation());
+}
+inline std::string* UserRegisterRequest::release_password() {
+  // @@protoc_insertion_point(field_release:proto.UserRegisterRequest.password)
+  return _impl_.password_.Release();
+}
+inline void UserRegisterRequest::set_allocated_password(std::string* password) {
+  if (password != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.password_.SetAllocated(password, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.password_.IsDefault()) {
+    _impl_.password_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:proto.UserRegisterRequest.password)
+}
+
+// -------------------------------------------------------------------
+
+// UserRegisterResponse
+
+// int32 code = 1;
+inline void UserRegisterResponse::clear_code() {
+  _impl_.code_ = 0;
+}
+inline int32_t UserRegisterResponse::_internal_code() const {
+  return _impl_.code_;
+}
+inline int32_t UserRegisterResponse::code() const {
+  // @@protoc_insertion_point(field_get:proto.UserRegisterResponse.code)
+  return _internal_code();
+}
+inline void UserRegisterResponse::_internal_set_code(int32_t value) {
+  
+  _impl_.code_ = value;
+}
+inline void UserRegisterResponse::set_code(int32_t value) {
+  _internal_set_code(value);
+  // @@protoc_insertion_point(field_set:proto.UserRegisterResponse.code)
+}
+
+// string message = 2;
+inline void UserRegisterResponse::clear_message() {
+  _impl_.message_.ClearToEmpty();
+}
+inline const std::string& UserRegisterResponse::message() const {
+  // @@protoc_insertion_point(field_get:proto.UserRegisterResponse.message)
+  return _internal_message();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void UserRegisterResponse::set_message(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.message_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:proto.UserRegisterResponse.message)
+}
+inline std::string* UserRegisterResponse::mutable_message() {
+  std::string* _s = _internal_mutable_message();
+  // @@protoc_insertion_point(field_mutable:proto.UserRegisterResponse.message)
+  return _s;
+}
+inline const std::string& UserRegisterResponse::_internal_message() const {
+  return _impl_.message_.Get();
+}
+inline void UserRegisterResponse::_internal_set_message(const std::string& value) {
+  
+  _impl_.message_.Set(value, GetArenaForAllocation());
+}
+inline std::string* UserRegisterResponse::_internal_mutable_message() {
+  
+  return _impl_.message_.Mutable(GetArenaForAllocation());
+}
+inline std::string* UserRegisterResponse::release_message() {
+  // @@protoc_insertion_point(field_release:proto.UserRegisterResponse.message)
+  return _impl_.message_.Release();
+}
+inline void UserRegisterResponse::set_allocated_message(std::string* message) {
+  if (message != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.message_.SetAllocated(message, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.message_.IsDefault()) {
+    _impl_.message_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:proto.UserRegisterResponse.message)
+}
+
+// -------------------------------------------------------------------
+
+// UserLoginRequest
+
+// string username = 1;
+inline void UserLoginRequest::clear_username() {
+  _impl_.username_.ClearToEmpty();
+}
+inline const std::string& UserLoginRequest::username() const {
+  // @@protoc_insertion_point(field_get:proto.UserLoginRequest.username)
+  return _internal_username();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void UserLoginRequest::set_username(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.username_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:proto.UserLoginRequest.username)
+}
+inline std::string* UserLoginRequest::mutable_username() {
+  std::string* _s = _internal_mutable_username();
+  // @@protoc_insertion_point(field_mutable:proto.UserLoginRequest.username)
+  return _s;
+}
+inline const std::string& UserLoginRequest::_internal_username() const {
+  return _impl_.username_.Get();
+}
+inline void UserLoginRequest::_internal_set_username(const std::string& value) {
+  
+  _impl_.username_.Set(value, GetArenaForAllocation());
+}
+inline std::string* UserLoginRequest::_internal_mutable_username() {
+  
+  return _impl_.username_.Mutable(GetArenaForAllocation());
+}
+inline std::string* UserLoginRequest::release_username() {
+  // @@protoc_insertion_point(field_release:proto.UserLoginRequest.username)
+  return _impl_.username_.Release();
+}
+inline void UserLoginRequest::set_allocated_username(std::string* username) {
+  if (username != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.username_.SetAllocated(username, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.username_.IsDefault()) {
+    _impl_.username_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:proto.UserLoginRequest.username)
+}
+
+// string password = 2;
+inline void UserLoginRequest::clear_password() {
+  _impl_.password_.ClearToEmpty();
+}
+inline const std::string& UserLoginRequest::password() const {
+  // @@protoc_insertion_point(field_get:proto.UserLoginRequest.password)
+  return _internal_password();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void UserLoginRequest::set_password(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.password_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:proto.UserLoginRequest.password)
+}
+inline std::string* UserLoginRequest::mutable_password() {
+  std::string* _s = _internal_mutable_password();
+  // @@protoc_insertion_point(field_mutable:proto.UserLoginRequest.password)
+  return _s;
+}
+inline const std::string& UserLoginRequest::_internal_password() const {
+  return _impl_.password_.Get();
+}
+inline void UserLoginRequest::_internal_set_password(const std::string& value) {
+  
+  _impl_.password_.Set(value, GetArenaForAllocation());
+}
+inline std::string* UserLoginRequest::_internal_mutable_password() {
+  
+  return _impl_.password_.Mutable(GetArenaForAllocation());
+}
+inline std::string* UserLoginRequest::release_password() {
+  // @@protoc_insertion_point(field_release:proto.UserLoginRequest.password)
+  return _impl_.password_.Release();
+}
+inline void UserLoginRequest::set_allocated_password(std::string* password) {
+  if (password != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.password_.SetAllocated(password, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.password_.IsDefault()) {
+    _impl_.password_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:proto.UserLoginRequest.password)
+}
+
+// -------------------------------------------------------------------
+
+// UserLoinResponse
+
+// int32 code = 1;
+inline void UserLoinResponse::clear_code() {
+  _impl_.code_ = 0;
+}
+inline int32_t UserLoinResponse::_internal_code() const {
+  return _impl_.code_;
+}
+inline int32_t UserLoinResponse::code() const {
+  // @@protoc_insertion_point(field_get:proto.UserLoinResponse.code)
+  return _internal_code();
+}
+inline void UserLoinResponse::_internal_set_code(int32_t value) {
+  
+  _impl_.code_ = value;
+}
+inline void UserLoinResponse::set_code(int32_t value) {
+  _internal_set_code(value);
+  // @@protoc_insertion_point(field_set:proto.UserLoinResponse.code)
+}
+
+// string message = 2;
+inline void UserLoinResponse::clear_message() {
+  _impl_.message_.ClearToEmpty();
+}
+inline const std::string& UserLoinResponse::message() const {
+  // @@protoc_insertion_point(field_get:proto.UserLoinResponse.message)
+  return _internal_message();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void UserLoinResponse::set_message(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.message_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:proto.UserLoinResponse.message)
+}
+inline std::string* UserLoinResponse::mutable_message() {
+  std::string* _s = _internal_mutable_message();
+  // @@protoc_insertion_point(field_mutable:proto.UserLoinResponse.message)
+  return _s;
+}
+inline const std::string& UserLoinResponse::_internal_message() const {
+  return _impl_.message_.Get();
+}
+inline void UserLoinResponse::_internal_set_message(const std::string& value) {
+  
+  _impl_.message_.Set(value, GetArenaForAllocation());
+}
+inline std::string* UserLoinResponse::_internal_mutable_message() {
+  
+  return _impl_.message_.Mutable(GetArenaForAllocation());
+}
+inline std::string* UserLoinResponse::release_message() {
+  // @@protoc_insertion_point(field_release:proto.UserLoinResponse.message)
+  return _impl_.message_.Release();
+}
+inline void UserLoinResponse::set_allocated_message(std::string* message) {
+  if (message != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.message_.SetAllocated(message, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.message_.IsDefault()) {
+    _impl_.message_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:proto.UserLoinResponse.message)
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 

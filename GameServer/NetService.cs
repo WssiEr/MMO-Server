@@ -9,7 +9,6 @@ using System.Text;
 using System.Threading.Tasks;
 using ProtoVector3 = Proto.Vector3;
 using Proto;
-using GameServer.NetWork;
 
 namespace GameServer
 {
@@ -71,9 +70,9 @@ namespace GameServer
         /// <param name="data">完整消息体字节数组。</param>
         private static void OnDataReceived(NetConnection sender, byte[] data)
         {
-            ProtoVector3 message = ProtoVector3.Parser.ParseFrom(data);
-            Console.WriteLine(message.ToString());
-            MessageRouter.Instance.AddMessage(sender,message);
+            Proto.Package package = Proto.Package.Parser.ParseFrom(data);
+            Console.WriteLine(package.ToString());
+            MessageRouter.Instance.AddMessage(sender,package);
         }
     }
 }

@@ -5,9 +5,8 @@ using System.Linq;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
-using static GameServer.NetConnection;
 
-namespace GameServer
+namespace Common.Network
 {
     /// <summary>
     /// 表示一个已经建立的客户端连接。

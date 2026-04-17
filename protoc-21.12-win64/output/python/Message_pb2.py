@@ -13,7 +13,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\rMessage.proto\x12\x05proto\"*\n\x07Vector3\x12\t\n\x01x\x18\x01 \x01(\x05\x12\t\n\x01y\x18\x02 \x01(\x05\x12\t\n\x01z\x18\x03 \x01(\x05\"g\n\x06\x45ntity\x12\n\n\x02id\x18\x01 \x01(\x05\x12\r\n\x05speed\x18\x02 \x01(\x05\x12 \n\x08position\x18\x03 \x01(\x0b\x32\x0e.proto.Vector3\x12 \n\x08rotation\x18\x04 \x01(\x0b\x32\x0e.proto.Vector3b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\rMessage.proto\x12\x05proto\"*\n\x07Vector3\x12\t\n\x01x\x18\x01 \x01(\x05\x12\t\n\x01y\x18\x02 \x01(\x05\x12\t\n\x01z\x18\x03 \x01(\x05\"g\n\x06\x45ntity\x12\n\n\x02id\x18\x01 \x01(\x05\x12\r\n\x05speed\x18\x02 \x01(\x05\x12 \n\x08position\x18\x03 \x01(\x0b\x32\x0e.proto.Vector3\x12 \n\x08rotation\x18\x04 \x01(\x0b\x32\x0e.proto.Vector3\"M\n\x07Package\x12\x1f\n\x07request\x18\x01 \x01(\x0b\x32\x0e.proto.Request\x12!\n\x08response\x18\x02 \x01(\x0b\x32\x0f.proto.Response\"g\n\x07Request\x12\x30\n\x0cuserRegister\x18\x01 \x01(\x0b\x32\x1a.proto.UserRegisterRequest\x12*\n\tuserLogin\x18\x02 \x01(\x0b\x32\x17.proto.UserLoginRequest\"i\n\x08Response\x12\x31\n\x0cuserRegister\x18\x01 \x01(\x0b\x32\x1b.proto.UserRegisterResponse\x12*\n\tuserLogin\x18\x02 \x01(\x0b\x32\x17.proto.UserLoinResponse\"9\n\x13UserRegisterRequest\x12\x10\n\x08username\x18\x01 \x01(\t\x12\x10\n\x08password\x18\x02 \x01(\t\"5\n\x14UserRegisterResponse\x12\x0c\n\x04\x63ode\x18\x01 \x01(\x05\x12\x0f\n\x07message\x18\x02 \x01(\t\"6\n\x10UserLoginRequest\x12\x10\n\x08username\x18\x01 \x01(\t\x12\x10\n\x08password\x18\x02 \x01(\t\"1\n\x10UserLoinResponse\x12\x0c\n\x04\x63ode\x18\x01 \x01(\x05\x12\x0f\n\x07message\x18\x02 \x01(\tb\x06proto3')
 
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, globals())
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'Message_pb2', globals())
@@ -24,4 +24,18 @@ if _descriptor._USE_C_DESCRIPTORS == False:
   _VECTOR3._serialized_end=66
   _ENTITY._serialized_start=68
   _ENTITY._serialized_end=171
+  _PACKAGE._serialized_start=173
+  _PACKAGE._serialized_end=250
+  _REQUEST._serialized_start=252
+  _REQUEST._serialized_end=355
+  _RESPONSE._serialized_start=357
+  _RESPONSE._serialized_end=462
+  _USERREGISTERREQUEST._serialized_start=464
+  _USERREGISTERREQUEST._serialized_end=521
+  _USERREGISTERRESPONSE._serialized_start=523
+  _USERREGISTERRESPONSE._serialized_end=576
+  _USERLOGINREQUEST._serialized_start=578
+  _USERLOGINREQUEST._serialized_end=632
+  _USERLOINRESPONSE._serialized_start=634
+  _USERLOINRESPONSE._serialized_end=683
 # @@protoc_insertion_point(module_scope)
